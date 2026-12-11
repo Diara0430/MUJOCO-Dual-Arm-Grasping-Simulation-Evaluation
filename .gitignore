@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Generated outputs (runs are timestamped; regenerate with run_eval.py / run_perception.py / run_analysis.py)
+/results/
+dual_arm_example/results/*
+!dual_arm_example/results/20260130_115939/
+*.log
