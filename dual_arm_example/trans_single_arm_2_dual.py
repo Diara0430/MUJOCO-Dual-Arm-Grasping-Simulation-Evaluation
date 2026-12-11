@@ -1,3 +1,4 @@
+from pathlib import Path
 import mujoco
 import mujoco.viewer
 import numpy as np
@@ -12,7 +13,7 @@ from utils.promp_utils import SimpleProMP
 import mink
 from scipy.spatial.transform import Rotation as R, Slerp
 
-xml_path = "/home/qianny/Desktop/dual_arm_example/assets/dual_arm_and_single_arm/quad_insert.xml"
+xml_path = str(Path(__file__).resolve().parent / "assets" / "dual_arm_and_single_arm" / "quad_insert.xml")
 
 
 def apply_local_rotation(curr_rot_mat, axis='z', angle_deg=90):

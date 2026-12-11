@@ -1,3 +1,42 @@
+# v2 quick start (refactored pipeline)
+
+> The sections further down describe the original v1 script. Since v2 the code lives in the
+> `dual_arm_example/bimanual_grasp/` package; the v1 script is preserved in `dual_arm_example/legacy/`.
+> Full change report (Chinese): [docs/work_report.md](docs/work_report.md).
+
+```bash
+cd dual_arm_example
+pip install -r requirements.txt
+
+# 1) visual 6-DoF candidates: 5-view RGB-D -> point cloud -> single-arm grasps -> bimanual pairs
+python run_perception.py --figures                    # -> results/visual_candidates/
+
+# 2) closed-loop evaluation (5 stages, min-jerk point-to-point planning between stages)
+python run_eval.py --method visual --headless         # or --method aabb (baseline)
+python run_eval.py --method aabb --scenes cup mug     # with the MuJoCo viewer
+python run_eval.py --no-planning ...                  # v1 behaviour (hold target, fixed time)
+python run_eval.py --set stage.lift_height=0.2 --repeat 5 --qpos-noise 0.01
+
+# 3) figures, tables, dataset
+python run_analysis.py results/<run_a> results/<run_b> --out results/analysis
+
+# tests (pytest optional)
+python tests/test_core.py
+```
+
+| package module | role |
+|---|---|
+| `config.py` + `config/default.yaml` | every parameter in one place (dataclasses, `--set key=value`) |
+| `sim.py` | MuJoCo/mink context, arm handles, IK step, gravity compensation |
+| `planning.py` | min-jerk SE(3) point-to-point planner, via-point obstacle avoidance, dual-arm sync |
+| `evaluator.py` | 5-stage grasp evaluation, failure reasons, quality score |
+| `candidates.py` | candidate data type, AABB baseline sampler, npz save/load in the object frame |
+| `perception/` | rendering, fusion, filtering, shape model, 6-DoF sampling, bimanual pairing |
+| `analysis/` | aggregation, report figures/tables, dataset export |
+| `tools/` | primitive object/scene generator, scene sanity check |
+
+---
+
 # 📘 README (English Version)
   
 # Dual-Arm Grasp Pair Evaluation System (Scheme B)

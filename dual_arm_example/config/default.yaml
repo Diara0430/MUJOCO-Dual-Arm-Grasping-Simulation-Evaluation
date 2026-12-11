@@ -1,0 +1,54 @@
+# Default configuration of the dual-arm grasp evaluation pipeline.
+# Every key maps 1:1 to bimanual_grasp/config.py; CLI flags and `--set a.b=v` override it.
+
+sampling:
+  method: aabb              # aabb | visual
+  num_candidates: 100       # report 5.1 used 1000 per object
+  repeat_per_candidate: 1   # report 3.8.5 REPEAT_PER_CAND
+  qpos_noise_std: 0.0       # report 3.8.5 QPOS_NOISE_STD [rad]
+  assign_arms_by: x         # left arm is mounted at -x (legacy code used y)
+  candidates_dir: ""        # method=visual: folder with candidates_<scene>.npz
+
+stage:
+  pregrasp_offset: 0.10
+  lift_height: 0.30
+  hold_time: 2.0
+  close_time: 0.5
+  settle_steps: 1000
+  enforce_reach: false      # true: stage 1/2 fail when the TCP misses the target by more than the tolerances
+  reach_pos_tol: 0.04
+  reach_rot_tol_deg: 30.0
+  contact_mode: both_arms   # both_arms | any
+  lost_contact_debounce: 6
+  drop_lag: 0.05
+  success_lift_ratio: 0.8
+  success_hold_ratio: 0.95
+
+planning:
+  enabled: true             # false = legacy jump-to-target (ablation)
+  max_lin_vel: 0.35
+  max_lin_acc: 1.5
+  max_ang_vel: 1.5
+  safe_clearance: 0.06
+  approach_speed_scale: 0.5
+  lift_speed_scale: 0.6
+  settle_time: 0.15
+  min_arm_separation: 0.10  # wrist-flange clearance along the synchronised paths
+
+control:
+  control_freq: 60.0
+  solver: daqp
+  gravity_compensation: true
+
+quality:
+  w_lift: 0.25
+  w_hold: 0.20
+  w_slip: 0.20
+  w_contact: 0.15
+  w_stability: 0.10
+  w_coordination: 0.10
+
+run:
+  headless: false
+  seed: 0
+  verbose: false

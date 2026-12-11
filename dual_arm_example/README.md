@@ -1,3 +1,19 @@
+# v2 快速上手（重构后）
+
+> 下文是 v1 脚本的原始说明。v2 起代码在 `bimanual_grasp/` 包里，v1 主脚本保留在 `legacy/`。
+> 完整的改动与实验报告见 [../docs/work_report.md](../docs/work_report.md)。
+
+```bash
+pip install -r requirements.txt
+python run_perception.py --figures                 # 视觉 6-DoF 候选 -> results/visual_candidates/
+python run_eval.py --method visual --headless      # 五阶段闭环评估（带点到点路径规划）
+python run_eval.py --method aabb                   # AABB 基线，带 viewer
+python run_analysis.py results/<runA> results/<runB>   # 出图、出表、导出数据集
+python tests/test_core.py                          # 单元/冒烟测试
+```
+
+---
+
 # 📘 README（中文）
 
 # 双臂抓取评估系统（Scheme B）
